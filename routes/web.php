@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\ScriptJobRunController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
     return Inertia::render('welcome', [
@@ -12,9 +13,7 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/jobs', [ScriptJobRunController::class, 'index'])->name('jobs.index');
     Route::get('/jobs/{jobRun}', [ScriptJobRunController::class, 'show'])->name('jobs.show');
@@ -22,4 +21,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/jobs/{jobRun}/rerun', [ScriptJobRunController::class, 'rerun'])->name('jobs.rerun');
 });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';
